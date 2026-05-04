@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Keyboard Part List</title>
+</head>
+<body>
+
+<h2>Danh sách Keyboard Part</h2>
+
+<a href="/add">Thêm mới</a>
+
+<table border="1" cellpadding="5" cellspacing="0">
+    <tr>
+        <th>ID</th>
+        <th>Name</th>
+        <th>Manufacturer</th>
+        <th>Price</th>
+        <th>Date</th>
+        <th>Category</th>
+        <th>Image</th>
+        <th>Stock</th>
+        <th>Action</th>
+    </tr>
+
+    <tr th:if="${parts.empty}">
+        <td colspan="9">Chưa có dữ liệu</td>
+    </tr>
+
+    <tr th:each="p : ${parts.content}">
+        <td th:text="${p.id}"></td>
+        <td th:text="${p.partName}"></td>
+        <td th:text="${p.manufacturer}"></td>
+        <td th:text="${p.price}"></td>
+        <td th:text="${p.releaseDate}"></td>
+
+        <td th:text="${p.category != null ? p.category.name : ''}"></td>
+
+        <td>
+            <img th:if="${p.partImage != null}"
+                 th:src="@{'/uploads/' + ${p.partImage}}"
+                 width="80">
+        </td>
+
+        <td th:text="${p.inStock ? 'Còn hàng' : 'Hết'}"></td>
+
+        <td>
+            <a th:href="@{/edit/{id}(id=${p.id})}">Sửa</a>
+            |
+            <a th:href="@{/delete/{id}(id=${p.id})}"
+               onclick="return confirm('Xóa chắc chưa?')">Xóa</a>
+        </td>
+    </tr>
+</table>
+
+<br>
+
+<div>
+    <a th:if="${currentPage > 0}"
+       th:href="@{/(page=${currentPage - 1})}">Prev</a>
+
+    <span th:text="${currentPage + 1}"></span>
+
+    <a th:if="${parts.hasNext()}"
+       th:href="@{/(page=${currentPage + 1})}">Next</a>
+</div>
+
+</body>
+</html>
